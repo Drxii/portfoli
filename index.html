@@ -131,15 +131,26 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'In
 #wp{
   position:absolute;inset:0;
   background:
-    radial-gradient(ellipse 60% 50% at 20% 30%,rgba(99,102,241,.14) 0%,transparent 55%),
-    radial-gradient(ellipse 50% 60% at 80% 70%,rgba(139,92,246,.12) 0%,transparent 55%),
-    radial-gradient(ellipse 40% 40% at 55% 50%,rgba(6,182,212,.07) 0%,transparent 55%),
-    #0f1117;
+    radial-gradient(ellipse 80% 60% at 15% 20%,rgba(99,102,241,.35) 0%,transparent 60%),
+    radial-gradient(ellipse 70% 70% at 85% 75%,rgba(139,92,246,.3) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 60% 40%,rgba(6,182,212,.2) 0%,transparent 60%),
+    linear-gradient(160deg,#1a1535 0%,#0f1230 35%,#0c1024 65%,#070a18 100%);
+}
+#wp::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 25% 20%,rgba(255,255,255,.06) 0%,transparent 1.5%),
+    radial-gradient(circle at 70% 15%,rgba(255,255,255,.05) 0%,transparent 1%),
+    radial-gradient(circle at 45% 60%,rgba(255,255,255,.04) 0%,transparent 1.2%),
+    radial-gradient(circle at 85% 50%,rgba(255,255,255,.05) 0%,transparent 1%),
+    radial-gradient(circle at 10% 75%,rgba(255,255,255,.04) 0%,transparent 1%);
 }
 #wp::after{
   content:'';position:absolute;inset:0;
-  background-image:linear-gradient(rgba(99,102,241,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.03) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(99,102,241,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.025) 1px,transparent 1px);
   background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,#000 40%,transparent 100%);
+  mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,#000 40%,transparent 100%);
 }
 
 /* ── MENUBAR (mac-style top bar) ── */
@@ -165,21 +176,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'In
   align-items:flex-start;z-index:10;
 }
 .ico{
-  display:flex;flex-direction:column;align-items:center;gap:5px;
-  width:88px;padding:8px 6px;border-radius:10px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  width:104px;padding:10px 6px;border-radius:12px;cursor:pointer;
   transition:background .15s;position:relative;
 }
 .ico:hover{background:rgba(255,255,255,.09)}
 .ico.sel{background:rgba(99,102,241,.22);outline:1px solid rgba(99,102,241,.45)}
 .ico-img{
-  width:52px;height:52px;border-radius:13px;
+  width:64px;height:64px;border-radius:16px;
   display:flex;align-items:center;justify-content:center;
-  font-size:1.7rem;flex-shrink:0;
-  box-shadow:0 4px 12px rgba(0,0,0,.4);
+  font-size:2.2rem;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.45);
   position:relative;
 }
 .ico-lbl{
-  font-size:.72rem;color:#d1d5db;text-align:center;line-height:1.35;
+  font-size:.8rem;color:#d1d5db;text-align:center;line-height:1.35;
   font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.9);
 }
 .ico-badge{
@@ -204,9 +215,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'In
 .dock-item:hover{transform:translateY(-8px) scale(1.15)}
 .dock-item:hover .dock-tooltip{opacity:1;transform:translateY(-4px)}
 .dock-ico{
-  width:52px;height:52px;border-radius:14px;
+  width:64px;height:64px;border-radius:17px;
   display:flex;align-items:center;justify-content:center;
-  font-size:1.7rem;
+  font-size:2.2rem;
   box-shadow:0 4px 16px rgba(0,0,0,.5);
   transition:box-shadow .2s;
 }
@@ -446,27 +457,58 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'In
 .cxs{height:1px;background:#1e293b;margin:4px 0}
 
 /* ═══════════════════════════════════════
-   BOOT SCREEN
+   LOGIN SCREEN
 ═══════════════════════════════════════ */
 #boot{
   position:absolute;inset:0;z-index:9999;
-  background:#000;border-radius:10px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
-  transition:opacity 1s ease,visibility 1s ease;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 25%,rgba(99,102,241,.35) 0%,transparent 60%),
+    radial-gradient(ellipse 70% 70% at 80% 80%,rgba(139,92,246,.3) 0%,transparent 60%),
+    linear-gradient(160deg,#1a1535 0%,#0f1230 35%,#0c1024 65%,#070a18 100%);
+  border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  transition:opacity .8s ease,visibility .8s ease;
 }
 #boot.out{opacity:0;visibility:hidden;pointer-events:none}
 .boot-icon{
-  width:80px;height:80px;border-radius:22px;
+  width:84px;height:84px;border-radius:50%;
   background:linear-gradient(135deg,#3b82f6,#8b5cf6);
-  display:flex;align-items:center;justify-content:center;font-size:2.2rem;
+  display:flex;align-items:center;justify-content:center;font-size:2.4rem;
   box-shadow:0 0 60px rgba(59,130,246,.45);
-  animation:bootPulse 2s ease-in-out infinite;
+  animation:bootPulse 2.4s ease-in-out infinite;
 }
 @keyframes bootPulse{0%,100%{box-shadow:0 0 40px rgba(59,130,246,.3)}50%{box-shadow:0 0 80px rgba(59,130,246,.7)}}
-.boot-name{font-size:1.5rem;font-weight:700;color:#fff;letter-spacing:-.02em}
-.boot-sub{font-size:.88rem;color:#64748b;letter-spacing:.1em;text-transform:uppercase}
-.boot-bar{width:200px;height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
-.boot-fill{height:100%;background:linear-gradient(90deg,#3b82f6,#8b5cf6,#06b6d4);width:0%;transition:width .04s}
+.boot-name{font-size:1.6rem;font-weight:700;color:#fff;letter-spacing:-.02em}
+.boot-sub{font-size:.88rem;color:#94a3b8;letter-spacing:.1em;text-transform:uppercase}
+.boot-clock{font-family:'JetBrains Mono',monospace;font-size:2.6rem;font-weight:300;color:#fff;letter-spacing:.05em;margin-top:4px}
+.boot-date{font-size:.85rem;color:#94a3b8;text-transform:capitalize;margin-top:-10px}
+.login-form{
+  display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px;
+  animation:loginIn .5s ease both;
+}
+@keyframes loginIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.login-input{
+  width:240px;padding:12px 18px;border-radius:30px;text-align:center;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  color:#fff;font-size:.95rem;font-family:'Inter',sans-serif;
+  outline:none;transition:all .2s;backdrop-filter:blur(10px);
+}
+.login-input::placeholder{color:rgba(255,255,255,.4)}
+.login-input:focus{border-color:#3b82f6;background:rgba(255,255,255,.12);box-shadow:0 0 0 4px rgba(59,130,246,.15)}
+.login-btn{
+  padding:11px 32px;border-radius:30px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;
+  font-size:.85rem;font-weight:700;letter-spacing:.04em;
+  transition:transform .15s,box-shadow .2s;
+  box-shadow:0 4px 20px rgba(59,130,246,.3);
+}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(59,130,246,.45)}
+.login-btn:active{transform:translateY(0)}
+.welcome-name{
+  font-size:2rem;font-weight:700;color:#fff;letter-spacing:-.01em;
+  animation:welcomeIn .6s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes welcomeIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .boot-status{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#64748b;min-height:18px;text-align:center}
 </style>
 </head>
@@ -489,15 +531,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'In
         <div id="os">
           <div id="wp"></div>
 
-          <!-- BOOT -->
+          <!-- LOGIN -->
           <div id="boot">
             <div class="boot-icon">💻</div>
-            <div>
+            <div style="text-align:center">
               <div class="boot-name">TomOS</div>
-              <div class="boot-sub" style="margin-top:6px">Tom De Greef · Admin IT</div>
+              <div class="boot-sub" style="margin-top:6px">Portfolio de Tom De Greef · Admin IT</div>
             </div>
-            <div class="boot-bar"><div class="boot-fill" id="bf"></div></div>
-            <div class="boot-status" id="bs">Initialisation...</div>
+            <div id="login-screen" class="login-form">
+              <input type="text" class="login-input" id="username-input" placeholder="Votre prénom" maxlength="20" autocomplete="off"/>
+              <button class="login-btn" onclick="doLogin()">Se connecter →</button>
+            </div>
+            <div id="welcome-screen" style="display:none;flex-direction:column;align-items:center;gap:14px">
+              <div class="welcome-name" id="welcome-text">Bonjour !</div>
+              <div class="boot-status" id="bs">Connexion...</div>
+            </div>
           </div>
 
           <!-- MENUBAR -->
@@ -505,7 +553,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'In
             <div class="mb-logo">🍎</div>
             <div class="mb-item" onclick="openWin('about')">À propos</div>
             <div class="mb-item" onclick="openWin('skills')">Compétences</div>
-            <div class="mb-item" onclick="openWin('projects')">Projetsssssssssssssssssssssssssssssss</div>
+            <div class="mb-item" onclick="openWin('projects')">Projets</div>
             <div class="mb-item" onclick="openWin('timeline')">Parcours</div>
             <div class="mb-item" onclick="openWin('contact')">Contact</div>
             <div class="mb-right">
@@ -526,7 +574,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'In
             </div>
             <div class="ico" ondblclick="openWin('projects')" onclick="selIco(this)">
               <div class="ico-img" style="background:linear-gradient(135deg,#9d174d,#ec4899)">🚀</div>
-              <div class="ico-lbl">Projetsssssssssssssssssssssss</div>
+              <div class="ico-lbl">Projets</div>
               <div class="ico-badge">8</div>
             </div>
             <div class="ico" ondblclick="openWin('timeline')" onclick="selIco(this)">
@@ -561,7 +609,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'In
             <div class="dock-item" ondblclick="openWin('projects')">
               <div class="dock-ico" style="background:linear-gradient(135deg,#9d174d,#ec4899)">🚀</div>
               <div class="dock-dot"></div>
-              <div class="dock-tooltip">Projetssssssssssssssssssssss</div>
+              <div class="dock-tooltip">Projets</div>
             </div>
             <div class="dock-item" ondblclick="openWin('timeline')">
               <div class="dock-ico" style="background:linear-gradient(135deg,#0e7490,#06b6d4)">📋</div>
@@ -594,7 +642,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'In
 <div id="ctx">
   <div class="cxi" onclick="openWin('about');cc()">🧑‍💻 &nbsp;À propos de moi</div>
   <div class="cxi" onclick="openWin('skills');cc()">⚡ &nbsp;Compétences</div>
-  <div class="cxi" onclick="openWin('projects');cc()">🚀 &nbsp;Mes projetssssssssssssssssssssssss</div>
+  <div class="cxi" onclick="openWin('projects');cc()">🚀 &nbsp;Mes projets</div>
   <div class="cxs"></div>
   <div class="cxi" onclick="openWin('timeline');cc()">📋 &nbsp;Parcours</div>
   <div class="cxi" onclick="openWin('terminal');cc()">⌨️ &nbsp;Terminal</div>
@@ -610,30 +658,44 @@ function tick(){
 }
 tick();setInterval(tick,10000);
 
-/* ── BOOT ── */
-const msgs=['Initialisation système...','Chargement services IT...','Connexion à Ginfo...','Chargement Microsoft 365...','Vérification Active Directory...','Démarrage interface...'];
-let bp=0,bmi=0;
-const bfEl=document.getElementById('bf'),bsEl=document.getElementById('bs');
-const bi=setInterval(()=>{
-  bp+=Math.random()*8+4;
-  if(bp>=100){
-    bp=100;clearInterval(bi);bsEl.textContent='Bienvenue, Tom ! 👋';
+/* ── LOGIN ── */
+let visitorName='Visiteur';
+const userInput=document.getElementById('username-input');
+userInput.addEventListener('keydown',e=>{if(e.key==='Enter') doLogin();});
+setTimeout(()=>userInput.focus(),300);
+
+const loadMsgs=['Chargement du profil...','Connexion à Ginfo...','Préparation du bureau...','Démarrage de l\'interface...'];
+
+function doLogin(){
+  let name=userInput.value.trim();
+  if(!name) name='Visiteur';
+  name=name.charAt(0).toUpperCase()+name.slice(1);
+  visitorName=name;
+
+  document.getElementById('login-screen').style.display='none';
+  const ws=document.getElementById('welcome-screen');
+  ws.style.display='flex';
+  document.getElementById('welcome-text').textContent='Bonjour '+name+' 👋';
+
+  const bsEl=document.getElementById('bs');
+  let i=0;
+  const msgInt=setInterval(()=>{
+    bsEl.textContent=loadMsgs[i % loadMsgs.length];
+    i++;
+  },420);
+
+  setTimeout(()=>{
+    clearInterval(msgInt);
+    document.getElementById('boot').classList.add('out');
     setTimeout(()=>{
-      document.getElementById('boot').classList.add('out');
-      setTimeout(()=>{
-        document.getElementById('boot').style.display='none';
-        afterBoot();
-      },900);
-    },600);
-  } else {
-    const idx=Math.min(Math.floor(bp/100*msgs.length),msgs.length-1);
-    if(idx!==bmi){bmi=idx;bsEl.textContent=msgs[idx];}
-  }
-  bfEl.style.width=bp+'%';
-},55);
+      document.getElementById('boot').style.display='none';
+      afterBoot();
+    },800);
+  },1900);
+}
 
 function afterBoot(){
-  setTimeout(()=>notify('👋','Bienvenue !','Double-cliquez sur les icônes ou le dock pour explorer.'),400);
+  setTimeout(()=>notify('👋','Bienvenue '+visitorName+' !','Double-cliquez sur les icônes ou le dock pour explorer.'),400);
   setTimeout(()=>openWin('about'),1100);
   setTimeout(()=>notify('💡','Astuce','Clic droit sur le bureau pour le menu contextuel.'),4200);
 }
@@ -841,25 +903,25 @@ function buildTab(t){
 function buildSkills(){
   const cats=[
     {n:'Cloud & Identité',c:'#3b82f6',s:[
-      {i:'☁️',n:'Microsoft 365',p:85,g:'#3b82f6,#8b5cf6'},
-      {i:'🔵',n:'Azure / Entra ID',p:82,g:'#3b82f6,#06b6d4'},
-      {i:'📧',n:'Exchange Online',p:80,g:'#06b6d4,#3b82f6'},
-      {i:'🗂️',n:'SharePoint / OneDrive',p:78,g:'#06b6d4,#8b5cf6'},
+      {i:'☁️',n:'Microsoft 365',p:25,g:'#3b82f6,#8b5cf6'},
+      {i:'🔵',n:'Azure / Entra ID',p:20,g:'#3b82f6,#06b6d4'},
+      {i:'📧',n:'Exchange Online',p:20,g:'#06b6d4,#3b82f6'},
+      {i:'🗂️',n:'SharePoint / OneDrive',p:18,g:'#06b6d4,#8b5cf6'},
     ]},
     {n:'Infrastructure',c:'#8b5cf6',s:[
-      {i:'🏢',n:'Active Directory',p:80,g:'#8b5cf6,#06b6d4'},
-      {i:'⚙️',n:'GPO / Windows Server',p:78,g:'#8b5cf6,#3b82f6'},
-      {i:'🌐',n:'DNS / DHCP',p:72,g:'#06b6d4,#22c55e'},
-      {i:'📜',n:'PowerShell',p:55,g:'#8b5cf6,#f43f8e'},
+      {i:'🏢',n:'Active Directory',p:20,g:'#8b5cf6,#06b6d4'},
+      {i:'⚙️',n:'GPO / Windows Server',p:18,g:'#8b5cf6,#3b82f6'},
+      {i:'🌐',n:'DNS / DHCP',p:20,g:'#06b6d4,#22c55e'},
+      {i:'📜',n:'PowerShell',p:15,g:'#8b5cf6,#f43f8e'},
     ]},
     {n:'Sécurité & Backup',c:'#22c55e',s:[
-      {i:'🛡️',n:'ESET Antivirus',p:80,g:'#22c55e,#06b6d4'},
-      {i:'💾',n:'Veeam Backup & Replication',p:70,g:'#f59e0b,#22c55e'},
+      {i:'🛡️',n:'ESET Antivirus',p:20,g:'#22c55e,#06b6d4'},
+      {i:'💾',n:'Veeam Backup & Replication',p:18,g:'#f59e0b,#22c55e'},
     ]},
     {n:'Déploiement & Support',c:'#f59e0b',s:[
-      {i:'💻',n:'Installation postes (Fixe/Portable)',p:90,g:'#f59e0b,#22c55e'},
-      {i:'📞',n:'Téléphonie VoIP OVH',p:72,g:'#f59e0b,#f43f8e'},
-      {i:'🖨️',n:'Traceurs / Imprimantes réseau',p:88,g:'#f43f8e,#f59e0b'},
+      {i:'💻',n:'Installation postes (Fixe/Portable)',p:60,g:'#f59e0b,#22c55e'},
+      {i:'📞',n:'Téléphonie VoIP OVH',p:20,g:'#f59e0b,#f43f8e'},
+      {i:'🖨️',n:'Traceurs / Imprimantes réseau',p:70,g:'#f43f8e,#f59e0b'},
     ]},
   ];
   return`<div class="sk-wrap">${cats.map(c=>`
@@ -936,9 +998,9 @@ function startTerminal(el){
     {t:'o',txt:'  "entreprise": "Ginfo",',cl:'b'},
     {t:'o',txt:'  "localisation": "Warsage, Liège 🇧🇪" }',cl:'b'},
     {t:'p',cmd:'skills --list'},
-    {t:'o',txt:'M365=85%  |  Azure=82%  |  ActiveDirectory=80%',cl:'y'},
-    {t:'o',txt:'Veeam=70% |  ESET=80%   |  Postes=90%',cl:'y'},
-    {t:'o',txt:'VoIP=72%  |  PowerShell=55%',cl:'y'},
+    {t:'o',txt:'M365=25%  |  Azure=20%  |  ActiveDirectory=20%',cl:'y'},
+    {t:'o',txt:'Veeam=18% |  ESET=20%   |  Postes=60%',cl:'y'},
+    {t:'o',txt:'VoIP=20%  |  PowerShell=15%  |  Plotters=70%',cl:'y'},
     {t:'p',cmd:'ping tomdegreef.dev'},
     {t:'o',txt:'PING tomdegreef.dev: temps=1ms — OK ✓',cl:'g'},
     {t:'p',cmd:'contact --info'},
